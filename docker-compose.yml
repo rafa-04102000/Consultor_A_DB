@@ -1,0 +1,36 @@
+services:
+  # --- SERVICIO DEL BACKEND (Node.js) ---
+  backend:
+    # Cambia esto por tu usuario de Docker Hub y el nombre de tu imagen
+    image: tu_usuario/consultor-backend:latest 
+    # (Opcional) Si quieres que Docker lo construya en lugar de descargarlo:
+    # build: ./backend
+    
+    container_name: api_consultor
+    ports:
+      - "3000:3000"
+    environment:
+      # Dejamos las variables como plantilla. 
+      # Docker Compose las leerá del sistema de la EC2 o de un archivo .env
+      - PORT=3000
+      - DB_HOST=
+      - DB_USER=
+      - DB_PASS=
+      - DB_NAME=
+    # Esto asegura que si la EC2 se reinicia, tu API vuelva a levantarse sola
+    restart: unless-stopped
+
+  # --- SERVICIO DEL FRONTEND (Nginx + React) ---
+  frontend:
+    # Cambia esto por tu usuario de Docker Hub y el nombre de tu imagen
+    image: tu_usuario/consultor-frontend:latest
+    # (Opcional) Si quieres que Docker lo construya:
+    # build: ./frontend
+    
+    container_name: web_consultor
+    ports:
+      - "80:80"
+    # Le decimos a Docker que espere a que el backend exista antes de levantar el front
+    depends_on:
+      - backend
+    restart: unless-stopped

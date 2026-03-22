@@ -1,0 +1,6 @@
+npm install express cors mysql2 dotenv
+pnpm add express cors mysql2 dotenv 
+
+dep de desarrollador
+npm install -D nodemon
+pnpm add express cors mysql2 dotenv

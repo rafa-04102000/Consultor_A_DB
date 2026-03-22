@@ -1,0 +1,22 @@
+# 1. Dependencias (¡Crucial para que la imagen no pese gigas!)
+node_modules/
+
+# 2. Archivos de entorno y credenciales (¡Por seguridad, nunca se suben!)
+.env
+.env.*
+
+# 3. Logs de errores
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 4. Archivos de Git y Docker
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# 5. Archivos de configuración del editor
+.vscode/
+.idea/
